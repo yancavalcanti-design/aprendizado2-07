@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DL-Stil — Moda feminina com cor e atitude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7efde;
+    --paper:#fdf9f3;
+    --ink:#5D4E37;
+    --pink:#C4A98B;
+    --purple:#8B7355;
+    --tangerine:#D4B896;
+    --yellow:#E8DCC8;
+    --teal:#A08060;
+    --line: rgba(93,78,55,0.12);
+    --shadow: 0 20px 40px -20px rgba(93,78,55,0.25);
+    --radius: 22px;
+    --maxw: 1180px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase;
+    font-weight:700; color:var(--purple);
+  }
+  :focus-visible{outline:3px solid var(--purple); outline-offset:3px; border-radius:4px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,239,222,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+    font-size:1.5rem; letter-spacing:-0.02em;
+  }
+  .logo span{color:var(--purple);}
+  .nav-links{display:flex; gap:36px; font-weight:600; font-size:0.95rem;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0;
+    background:var(--purple); transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex; align-items:center; gap:18px;}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--cream);
+    padding:10px 18px; border-radius:999px; font-weight:700; font-size:0.88rem;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .cart-btn:hover{background:var(--purple); transform:translateY(-2px);}
+  .menu-toggle{display:none; font-size:1.6rem; background:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:64px 0 40px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.4rem);
+    line-height:1.02;
+    margin:14px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--purple);
+    display:block;
+  }
+  .hero p{
+    max-width:440px; font-size:1.08rem; color:rgba(93,78,55,0.78); margin-bottom:30px;
+  }
+  .hero-ctas{display:flex; align-items:center; gap:26px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink); color:var(--cream);
+    padding:16px 30px; border-radius:999px; font-weight:700; font-size:0.95rem;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary:hover{background:var(--purple); transform:translateY(-2px);}
+  .link-underline{
+    font-weight:700; font-size:0.95rem; border-bottom:2px solid var(--ink); padding-bottom:2px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .link-underline:hover{color:var(--purple); border-color:var(--purple);}
+
+  /* signature: closet rack */
+  .rack{
+    position:relative; height:440px;
+  }
+  .rack-bar{
+    position:absolute; top:36px; left:6%; right:6%; height:4px;
+    background:var(--ink); border-radius:2px;
+  }
+  .rack-bar::before, .rack-bar::after{
+    content:""; position:absolute; top:-14px; width:4px; height:18px; background:var(--ink);
+  }
+  .rack-bar::before{left:0;}
+  .rack-bar::after{right:0;}
+  .hanger-item{
+    position:absolute; top:44px; width:150px;
+    transform-origin:top center;
+    animation:sway 5.5s ease-in-out infinite;
+  }
+  .hanger-item svg{width:100%; height:auto; filter:drop-shadow(0 18px 24px rgba(93,78,55,0.18));}
+  .hanger-item.i1{left:2%; animation-delay:0s;}
+  .hanger-item.i2{left:29%; width:170px; top:38px; animation-delay:0.6s;}
+  .hanger-item.i3{left:58%; animation-delay:1.1s;}
+  .hanger-item.i4{left:80%; width:120px; top:52px; animation-delay:1.6s;}
+  @keyframes sway{
+    0%,100%{transform:rotate(-4deg);}
+    50%{transform:rotate(4deg);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hanger-item{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- CATEGORY STRIP ---------- */
+  .categories{padding:30px 0 70px;}
+  .cat-scroll{
+    display:flex; gap:20px; overflow-x:auto; padding:10px 4px 18px;
+    scrollbar-width:none;
+  }
+  .cat-scroll::-webkit-scrollbar{display:none;}
+  .cat-card{
+    flex:0 0 auto; width:210px; padding:26px 22px; border-radius:var(--radius);
+    display:flex; flex-direction:column; gap:14px;
+    transition:transform 0.25s ease;
+  }
+  .cat-card:hover{transform:translateY(-6px);}
+  .cat-card svg{width:46px; height:46px;}
+  .cat-card h3{font-size:1.15rem; font-weight:500;}
+  .cat-card p{font-size:0.85rem; color:rgba(93,78,55,0.65);}
+  .cat-card.c1{background:#E8D4CC;}
+  .cat-card.c2{background:#E8DCC8;}
+  .cat-card.c3{background:#DCD4C8;}
+  .cat-card.c4{background:#E0DCD4;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom:36px; flex-wrap:wrap; gap:16px;
+  }
+  .section-head h2{font-size:clamp(1.8rem, 3vw, 2.6rem);}
+
+  /* ---------- COLLECTION GRID ---------- */
+  .collection{padding:20px 0 90px;}
+  .grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;
+  }
+  .product{
+    background:var(--paper); border-radius:var(--radius); overflow:hidden;
+    border:1px solid var(--line);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .product:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .product-art{
+    height:280px; display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .product-art svg{width:56%; height:auto;}
+  .product-info{padding:20px 22px 24px;}
+  .product-info h3{font-size:1.15rem; font-weight:500; margin-bottom:6px;}
+  .product-info p{font-size:0.85rem; color:rgba(93,78,55,0.62); margin-bottom:14px;}
+  .product-foot{display:flex; align-items:center; justify-content:space-between;}
+  .price{font-weight:800; font-size:1.02rem;}
+  .swatches{display:flex; gap:6px;}
+  .swatch{width:14px; height:14px; border-radius:50%; border:1px solid rgba(93,78,55,0.15);}
+
+  /* ---------- EDITORIAL ---------- */
+  .editorial{padding:20px 0 90px;}
+  .editorial-inner{
+    background:var(--ink); color:var(--cream);
+    border-radius:32px; padding:64px 56px;
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .editorial-inner::before{
+    content:""; position:absolute; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, var(--purple), transparent 70%);
+    opacity:0.35; top:-160px; right:-140px;
+  }
+  .editorial-inner blockquote{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:400;
+    font-size:clamp(1.5rem, 2.6vw, 2.1rem); line-height:1.3; position:relative;
+  }
+  .editorial-inner cite{
+    display:block; margin-top:20px; font-style:normal; font-size:0.85rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--tangerine); font-weight:700;
+  }
+  .editorial-text p{color:rgba(247,239,222,0.78); font-size:1rem; margin-bottom:16px;}
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{padding:0 0 90px;}
+  .news-inner{
+    background:linear-gradient(120deg, var(--purple), var(--teal));
+    border-radius:32px; padding:60px 56px; color:var(--cream);
+    display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+  }
+  .news-inner h2{font-size:clamp(1.6rem,3vw,2.3rem); max-width:420px;}
+  .news-form{display:flex; gap:10px; flex-wrap:wrap; flex:1; max-width:440px;}
+  .news-form input{
+    flex:1; min-width:200px; padding:15px 20px; border-radius:999px; border:none;
+    font-family:inherit; font-size:0.95rem;
+  }
+  .news-form button{
+    background:var(--ink); color:var(--cream); padding:15px 26px; border-radius:999px;
+    font-weight:700; font-size:0.9rem; white-space:nowrap;
+    transition:background 0.2s ease;
+  }
+  .news-form button:hover{background:var(--tangerine); color:var(--ink);}
+  .news-note{font-size:0.78rem; opacity:0.8; margin-top:10px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 40px; border-top:1px solid var(--line);}
+  .footer-top{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:40px;
+  }
+  .footer-top h4{font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px;}
+  .footer-top ul{list-style:none; display:flex; flex-direction:column; gap:10px; font-size:0.92rem; color:rgba(93,78,55,0.75);}
+  .footer-top ul a:hover{color:var(--purple);}
+  .footer-brand p{color:rgba(93,78,55,0.65); font-size:0.9rem; max-width:280px; margin-top:12px;}
+  .social{display:flex; gap:14px; margin-top:18px;}
+  .social a{
+    width:36px; height:36px; border-radius:50%; background:var(--ink); color:var(--cream);
+    display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:700;
+    transition:background 0.2s ease;
+  }
+  .social a:hover{background:var(--purple);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-size:0.8rem; color:rgba(93,78,55,0.55); padding-top:24px; border-top:1px solid var(--line);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .rack{height:300px; margin-top:20px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .editorial-inner{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .wrap{padding:0 20px;}
+    .grid{grid-template-columns:1fr;}
+    .editorial-inner, .news-inner{padding:40px 26px;}
+    .news-inner{flex-direction:column; align-items:flex-start;}
+    .footer-top{grid-template-columns:1fr;}
+  }
+  /* ---------- CARRINHO / CHECKOUT (integração com backend) ---------- */
+  .add-btn{
+    margin-top:14px; width:100%;
+    background:var(--ink); color:var(--cream);
+    padding:10px 0; border-radius:999px; font-weight:700; font-size:0.85rem;
+    transition:background 0.2s ease;
+  }
+  .add-btn:hover{background:var(--purple);}
+  .add-btn:disabled{background:rgba(93,78,55,0.25); cursor:not-allowed;}
+  .cart-count{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:18px; height:18px; padding:0 5px; margin-left:6px;
+    background:var(--tangerine); color:var(--ink); border-radius:999px;
+    font-size:0.72rem; font-weight:800;
+  }
+  .overlay{
+    position:fixed; inset:0; background:rgba(93,78,55,0.45);
+    z-index:90; display:none;
+  }
+  .overlay.open{display:block;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(420px, 92vw);
+    background:var(--paper); z-index:91; box-shadow:var(--shadow);
+    transform:translateX(100%); transition:transform 0.3s ease;
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 24px; border-bottom:1px solid var(--line);
+  }
+  .drawer-head h3{font-size:1.2rem;}
+  .drawer-close{font-size:1.4rem; line-height:1;}
+  .drawer-body{flex:1; overflow-y:auto; padding:18px 24px;}
+  .cart-line{
+    display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .cart-line .swatch-block{width:52px; height:64px; border-radius:10px; flex-shrink:0;}
+  .cart-line-info{flex:1;}
+  .cart-line-info h4{font-size:0.95rem; font-weight:700; margin-bottom:2px;}
+  .cart-line-info span{font-size:0.82rem; color:rgba(93,78,55,0.65);}
+  .cart-line-qty{display:flex; align-items:center; gap:8px; margin-top:8px;}
+  .cart-line-qty button{
+    width:24px; height:24px; border-radius:50%; background:var(--yellow);
+    font-weight:800; font-size:0.9rem;
+  }
+  .cart-line-remove{font-size:0.78rem; color:var(--purple); text-decoration:underline; margin-top:6px;}
+  .drawer-foot{padding:20px 24px 26px; border-top:1px solid var(--line);}
+  .drawer-total{display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-bottom:14px;}
+  .empty-cart{padding:40px 0; text-align:center; color:rgba(93,78,55,0.55);}
+
+  .modal{
+    position:fixed; inset:0; z-index:95; display:none;
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .modal.open{display:flex;}
+  .modal-box{
+    background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow);
+    max-width:440px; width:100%; padding:28px; max-height:88vh; overflow-y:auto;
+  }
+  .modal-box h3{margin-bottom:16px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; padding:10px 12px; border-radius:10px;
+    border:1px solid var(--line); background:var(--cream); font-family:inherit; font-size:0.9rem;
+  }
+  .pay-options{display:flex; gap:10px; margin-bottom:16px;}
+  .pay-options label{
+    flex:1; border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center;
+    font-size:0.85rem; font-weight:700; cursor:pointer;
+  }
+  .pay-options input{margin-right:6px;}
+  .form-msg{font-size:0.85rem; margin-top:10px;}
+  .form-msg.error{color:#b3452e;}
+  .form-msg.success{color:#4a7a4a;}
+  .pix-box{
+    background:var(--cream); border-radius:12px; padding:16px; margin-top:14px;
+    font-size:0.78rem; word-break:break-all; font-family:monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">DL-<span>Stil</span></a>
+    <div class="nav-links">
+      <a href="#colecao">Novidades</a>
+      <a href="#categorias">Coleções</a>
+      <a href="#editorial">Sobre</a>
+      <a href="#newsletter">Contato</a>
+    </div>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn" aria-label="Ver sacola">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        Sacola<span id="cartCount" class="cart-count" style="display:none"></span>
+      </button>
+      <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Coleção Primavera / Verão</span>
+      <h1>Elegância<em>que tem cor.</em></h1>
+      <p>Peças femininas de caimento impecável, estampas vivas e uma paleta que não pede desculpas. Feita pra quem gosta de se vestir com presença.</p>
+      <div class="hero-ctas">
+        <a href="#colecao" class="btn-primary">Ver coleção
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#editorial" class="link-underline">Nossa história</a>
+      </div>
+    </div>
+
+    <div class="rack" aria-hidden="true">
+      <div class="rack-bar"></div>
+      <div class="hanger-item i1">
+        <svg viewBox="0 0 100 130"><path d="M50 6 L38 20 L20 26 L28 118 L72 118 L80 26 L62 20 Z" fill="#DCD4C8" stroke="#8B7355" stroke-width="2.5"/><line x1="50" y1="0" x2="50" y2="10" stroke="#8B7355" stroke-width="2.5"/></svg>
+      </div>
+      <div class="hanger-item i2">
+        <svg viewBox="0 0 110 130"><path d="M55 6 L20 24 L20 40 L34 34 L30 122 L80 122 L76 34 L90 40 L90 24 Z" fill="#E8D4CC" stroke="#A08060" stroke-width="2.5"/><line x1="55" y1="0" x2="55" y2="10" stroke="#A08060" stroke-width="2.5"/></svg>
+      </div>
+      <div class="hanger-item i3">
+        <svg viewBox="0 0 100 130"><path d="M30 22 L70 22 L78 118 L22 118 Z" fill="#E8DCC8" stroke="#D4B896" stroke-width="2.5"/><line x1="50" y1="4" x2="50" y2="22" stroke="#D4B896" stroke-width="2.5"/></svg>
+      </div>
+      <div class="hanger-item i4">
+        <svg viewBox="0 0 100 130"><path d="M50 6 L36 18 L24 22 L30 90 L70 90 L76 22 L64 18 Z" fill="#E0DCD4" stroke="#5D4E37" stroke-width="2.5"/><line x1="50" y1="0" x2="50" y2="10" stroke="#5D4E37" stroke-width="2.5"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categorias">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Compre por categoria</h2>
+    </div>
+    <div class="cat-scroll">
+      <div class="cat-card c1">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#A08060" stroke-width="4"><path d="M50 8 L36 20 L20 26 L28 92 L72 92 L80 26 L64 20 Z"/></svg>
+        <h3>Vestidos</h3>
+        <p>Do casual ao festa, em cortes que valorizam.</p>
+      </div>
+      <div class="cat-card c2">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#D4B896" stroke-width="4"><path d="M20 18 L44 18 L50 30 L56 18 L80 18 L74 92 L26 92 Z"/></svg>
+        <h3>Conjuntos</h3>
+        <p>Blazer e peça combinando, prontos pro look.</p>
+      </div>
+      <div class="cat-card c3">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#8B7355" stroke-width="4"><path d="M22 20 L78 20 L88 40 L72 46 L74 92 L26 92 L28 46 L12 40 Z"/></svg>
+        <h3>Blazers</h3>
+        <p>Estrutura e atitude pra qualquer horário.</p>
+      </div>
+      <div class="cat-card c4">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#5D4E37" stroke-width="4"><circle cx="50" cy="30" r="14"/><path d="M50 44 L50 90 M30 60 L70 60"/></svg>
+        <h3>Acessórios</h3>
+        <p>Bolsas, cintos e joias pra fechar o look.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collection" id="colecao">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Recém-chegados</span>
+        <h2>Coleção Verão</h2>
+      </div>
+      <a href="#" class="link-underline">Ver tudo</a>
+    </div>
+
+    <div class="grid">
+
+      <div class="product" data-id="1">
+        <div class="product-art" style="background:#E8D4CC">
+          <svg viewBox="0 0 100 130"><path d="M50 6 L38 20 L20 26 L28 118 L72 118 L80 26 L62 20 Z" fill="none" stroke="#A08060" stroke-width="3"/></svg>
+        </div>
+        <div class="product-info">
+          <h3>Vestido Aurora</h3>
+          <p>Corte viés, estampa floral exclusiva</p>
+          <div class="product-foot">
+            <span class="price">R$ 389</span>
+            <div class="swatches"><span class="swatch" style="background:#A08060"></span><span class="swatch" style="background:#D4B896"></span></div>
+          </div>
+          <button class="add-btn" data-add="1">Adicionar à sacola</button>
+        </div>
+      </div>
+
+      <div class="product" data-id="2">
+        <div class="product-art" style="background:#E8DCC8">
+          <svg viewBox="0 0 110 130"><path d="M55 6 L20 24 L20 40 L34 34 L30 122 L80 122 L76 34 L90 40 L90 24 Z" fill="none" stroke="#D4B896" stroke-width="3"/></svg>
+        </div>
+        <div class="product-info">
+          <h3>Conjunto Cítrico</h3>
+          <p>Blazer + shorts em linho leve</p>
+          <div class="product-foot">
+            <span class="price">R$ 459</span>
+            <div class="swatches"><span class="swatch" style="background:#D4B896"></span><span class="swatch" style="background:#8B7355"></span></div>
+          </div>
+          <button class="add-btn" data-add="2">Adicionar à sacola</button>
+        </div>
+      </div>
+
+      <div class="product" data-id="3">
+        <div class="product-art" style="background:#DCD4C8">
+          <svg viewBox="0 0 110 130"><path d="M55 6 L20 24 L20 40 L34 34 L30 122 L80 122 L76 34 L90 40 L90 24 Z" fill="none" stroke="#8B7355" stroke-width="3"/></svg>
+        </div>
+        <div class="product-info">
+          <h3>Blazer Violeta</h3>
+          <p>Alfaiataria estruturada, forro em cetim</p>
+          <div class="product-foot">
+            <span class="price">R$ 329</span>
+            <div class="swatches"><span class="swatch" style="background:#8B7355"></span><span class="swatch" style="background:#5D4E37"></span></div>
+          </div>
+          <button class="add-btn" data-add="3">Adicionar à sacola</button>
+        </div>
+      </div>
+
+      <div class="product" data-id="4">
+        <div class="product-art" style="background:#E0DCD4">
+          <svg viewBox="0 0 100 130"><path d="M50 6 L36 18 L24 22 L30 118 L70 118 L76 22 L64 18 Z" fill="none" stroke="#5D4E37" stroke-width="3"/></svg>
+        </div>
+        <div class="product-info">
+          <h3>Vestido Trópico</h3>
+          <p>Amarração frontal, tecido fluido</p>
+          <div class="product-foot">
+            <span class="price">R$ 419</span>
+            <div class="swatches"><span class="swatch" style="background:#5D4E37"></span><span class="swatch" style="background:#A08060"></span></div>
+          </div>
+          <button class="add-btn" data-add="4">Adicionar à sacola</button>
+        </div>
+      </div>
+
+      <div class="product" data-id="5">
+        <div class="product-art" style="background:#E8DCC8">
+          <svg viewBox="0 0 100 100"><path d="M30 22 L70 22 L78 92 L22 92 Z" fill="none" stroke="#D4B896" stroke-width="3"/></svg>
+        </div>
+        <div class="product-info">
+          <h3>Saia Girassol</h3>
+          <p>Plissada, cintura alta</p>
+          <div class="product-foot">
+            <span class="price">R$ 259</span>
+            <div class="swatches"><span class="swatch" style="background:#D4B896"></span><span class="swatch" style="background:#C4A98B"></span></div>
+          </div>
+          <button class="add-btn" data-add="5">Adicionar à sacola</button>
+        </div>
+      </div>
+
+      <div class="product" data-id="6">
+        <div class="product-art" style="background:#DCD4C8">
+          <svg viewBox="0 0 90 120"><path d="M45 6 L30 16 L26 40 L34 40 L36 114 L54 114 L56 40 L64 40 L60 16 Z" fill="none" stroke="#5D4E37" stroke-width="3"/></svg>
+        </div>
+        <div class="product-info">
+          <h3>Body Segunda Pele</h3>
+          <p>Modelagem justa, tecido com elastano</p>
+          <div class="product-foot">
+            <span class="price">R$ 179</span>
+            <div class="swatches"><span class="swatch" style="background:#5D4E37"></span><span class="swatch" style="background:#8B7355"></span></div>
+          </div>
+          <button class="add-btn" data-add="6">Adicionar à sacola</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="editorial" id="editorial">
+  <div class="wrap">
+    <div class="editorial-inner">
+      <blockquote>
+        “Vestir bem é um jeito de dizer quem você é, sem precisar falar nada.”
+        <cite>Direção criativa — DL-Stil</cite>
+      </blockquote>
+      <div class="editorial-text">
+        <p>A DL-Stil nasceu pra quem não quer escolher entre elegância e personalidade. Cada peça é desenhada com cortes que respeitam o corpo real e cores que carregam energia.</p>
+        <p>Produção em pequenos lotes, tecidos selecionados e um time que testa cada modelo antes de chegar até você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div class="wrap">
+    <div class="news-inner">
+      <h2>Receba antes de todo mundo. Lançamentos, promoções e novidades no seu e-mail.</h2>
+      <div>
+        <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscrita ✓'; this.querySelector('input').value='';">
+          <input type="email" required placeholder="seu@email.com" aria-label="Seu e-mail">
+          <button type="submit">Quero fazer parte</button>
+        </form>
+        <p class="news-note">Sem spam. Cancele quando quiser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">DL-<span>Stil</span></a>
+        <p>Moda feminina com cor, corte e atitude. Feita pra mulheres que não abrem mão de nenhuma das três coisas.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="TikTok">TT</a>
+          <a href="#" aria-label="Pinterest">P</a>
+        </div>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <ul>
+          <li><a href="#colecao">Novidades</a></li>
+          <li><a href="#categorias">Coleções</a></li>
+          <li><a href="#">Promoções</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">Trocas e devoluções</a></li>
+          <li><a href="#">Guia de medidas</a></li>
+          <li><a href="#">Frete e entrega</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Marca</h4>
+        <ul>
+          <li><a href="#editorial">Sobre nós</a></li>
+          <li><a href="#newsletter">Contato</a></li>
+          <li><a href="#">Trabalhe conosco</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DL-Stil. Todos os direitos reservados.</span>
+      <span>Site conceitual criado com Claude.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.menu-toggle').addEventListener('click', () => {
+    const nav = document.querySelector('.nav-links');
+    const open = nav.style.display === 'flex';
+    nav.style.display = open ? 'none' : 'flex';
+    nav.style.flexDirection = 'column';
+    nav.style.position = 'absolute';
+    nav.style.top = '68px';
+    nav.style.right = '20px';
+    nav.style.background = '#f7efde';
+    nav.style.padding = '18px 26px';
+    nav.style.borderRadius = '16px';
+    nav.style.boxShadow = '0 20px 40px -20px rgba(93,78,55,0.35)';
+    nav.style.gap = '16px';
+  });
+</script>
+
+<!-- ---------- SACOLA (drawer) ---------- -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>Sua sacola</h3>
+    <button class="drawer-close" id="closeDrawer" aria-label="Fechar">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <p class="empty-cart">Sua sacola está vazia.</p>
+  </div>
+  <div class="drawer-foot" id="cartFoot" style="display:none">
+    <div class="drawer-total"><span>Subtotal</span><span id="cartSubtotal">R$ 0</span></div>
+    <button class="btn-primary" id="goCheckout" style="width:100%; justify-content:center;">Fechar pedido</button>
+  </div>
+</aside>
+
+<!-- ---------- CHECKOUT (modal) ---------- -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <h3>Finalizar pedido</h3>
+    <form id="checkoutForm">
+      <div class="field"><label for="ckName">Nome completo</label><input id="ckName" required></div>
+      <div class="field"><label for="ckEmail">E-mail</label><input id="ckEmail" type="email" required></div>
+      <div class="field"><label for="ckPhone">Telefone</label><input id="ckPhone"></div>
+      <div class="field"><label for="ckAddress">Endereço de entrega</label><input id="ckAddress" required></div>
+
+      <div class="field">
+        <label>Forma de pagamento</label>
+        <div class="pay-options">
+          <label><input type="radio" name="payMethod" value="pix" checked> Pix</label>
+          <label><input type="radio" name="payMethod" value="card"> Cartão</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Confirmar pedido</button>
+      <div class="form-msg" id="checkoutMsg"></div>
+      <div id="pixResult"></div>
+    </form>
+    <button type="button" id="closeCheckout" class="cart-line-remove" style="display:block; margin-top:14px;">Cancelar</button>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
